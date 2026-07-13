@@ -1,1 +1,171 @@
-*{color: red;}
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto:wght@100..900&display=swap');
+
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+img {
+    width: 100%;
+}
+
+ul {
+    display: flex;
+}
+
+li  {
+    list-style-type: none;
+}
+
+h1 {
+    font-size: 56px;
+    color: #7342d6;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+h2 {
+    text-align: center ;
+    font-size: 32px;
+    margin-bottom: 32px;
+}
+
+button {
+    cursor: pointer;
+}
+button:active {
+    transform: translateY(1px);
+}
+
+/* NAVIGATION BAR */
+
+nav {
+    display: flex;
+    height: 80px;
+}
+
+.nav__container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0  auto;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    width: 180px;
+}
+
+.nav__link {
+    text-decoration: none;
+    color: black;
+    margin-left: 20px;
+    font-size: 20px;
+    color: #7342d6;
+    font-weight: 700;
+    padding: 8px;
+}
+
+.nav__link:hover {
+    text-decoration: underline;
+}
+
+.nav__link--primary:hover {
+    text-decoration: none;
+}
+
+.nav__link--primary {
+    border: 2px solid #7342d6;
+    border-radius: 4px;    
+}
+
+#landing {
+    background-color: rgba(157, 0, 255, 0.048);
+}
+
+header {
+    height: 1200px;
+}
+
+.color__purple {
+    color: #7342d6;
+}
+
+/* HEADER */
+
+.header__container {
+    width: 100%;
+    height: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    justify-content: center;
+}
+
+.header__description {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn {
+    background-color: #7342d6;
+    color: white;
+    border-radius: 5px;
+    padding: 12px;
+    font-size: 20px;
+    font-weight: 700px;
+    border: none;
+}
+
+.header__img--wrapper { 
+    padding: 30px;  
+}
+
+.container {
+    padding: 56px 0;
+}
+
+.row {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+
+HIGHLIGHTS 
+
+*/
+
+.highlight__wrapper {
+    display: flex;
+}
+
+.highlight {
+    padding: 0 20px;
+    text-align: center;
+    width: calc(100%/3);
+}
+
+.highlight__img {
+    font-size: 30px;
+    color: #7342d6;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.highlight__subtitle {
+    font-size: 20px;
+    margin-bottom: 16px-;
+}
