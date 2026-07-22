@@ -490,7 +490,6 @@ EXPLORE
     border-radius: 8px;
     background: #7342d6;
     color: white;
-    cursor: no-drop;
 
     box-shadow: 0 5px 0 #5d33b6;
     transition: transform 0.08s ease, box-shadow 0.08s ease;
