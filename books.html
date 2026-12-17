@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.books.css">
   <!-- UPDATE: using css version of font awesome so no need for kit -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="index.js"></script>
@@ -50,27 +50,26 @@
     <section>
       <div class="container">
         <div class="row">
-            <h2 class="section__title books__header--title">
+
+          <div class="books__title--container">
+              <h2 class="section__title books__header--title">
               All <span class="purple">Books</span>
-            </h2>
-            <div class="book">
-              <figure class="book__img--wrapper">
-                <img src="assets/atomic habits.jpg" alt="" class="book__title">
-              </figure>
-              <div class="book__title">
-                Atomic Habits
-              </div>
-              <div class="book__ratings">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star-half-alt"></i>
-              </div>
-              <div class="book__price">
-                <span class="book__price--normal">$59.95</span> $14.95
-              </div>
+              </h2>
+
+            <div class="books__header">
+            <select id="filter">
+              <option value="" disabled selected>sort</option>
+              <option value="LOW_TO_HIGH">Price, Low to High</option>
+              <option value="HIGH_TO_LOW">Price, High to Low</option>
+              <option value="RATING">Rating</option>
+            </select>
             </div>
+            </div>
+            <div class="books__loading" id="books-loading" role="status" aria-label="Loading books" hidden>
+              <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+            </div>
+            <div class="books"></div>
+            
         </div>
       </div>
     </section>

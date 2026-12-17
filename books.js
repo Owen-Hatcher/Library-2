@@ -1,8 +1,104 @@
 
+async function renderBooks(books) {
+  const booksWrapper = document.querySelector('.books')
+  if (!booksWrapper) return
+  const shouldLoad = !books
+  if (shouldLoad) setBooksLoading(true)
+
+  try {
+    if (!books) books = await getBooks()
+
+    const booksHtml = books.map(book => {
+      return `<div class="book">
+        <figure class="book__img--wrapper">
+          <img src="${book.url}" alt="${book.title}" class="book__img">
+        </figure>
+        <div class="book__title">${book.title}</div>
+        <div class="book__ratings" aria-label="Rating: ${book.rating} out of 5">
+          ${ratingsHTML(book.rating)}
+        </div>
+        <div class="book__price">
+          ${priceHTML(book.originalPrice, book.salePrice)}
+        </div>
+      </div>`
+    }).join('')
+
+    booksWrapper.innerHTML = booksHtml
+  } finally {
+    if (shouldLoad) setBooksLoading(false)
+  }
+}
+
+function setBooksLoading(isLoading) {
+  const loadingIndicator = document.querySelector('#books-loading')
+  const booksWrapper = document.querySelector('.books')
+
+  if (loadingIndicator) loadingIndicator.hidden = !isLoading
+  if (booksWrapper) booksWrapper.setAttribute('aria-busy', String(isLoading))
+}
+
+
+async function filterBooks() {
+  const filter = document.querySelector('#filter')
+  if (!filter) return
+
+  const sortBy = filter.value
+  const books = await getBooks()
+  const price = book => book.salePrice ?? book.originalPrice
+
+  if (sortBy === 'LOW_TO_HIGH') {
+    books.sort((a, b) => price(a) - price(b))
+  } else if (sortBy === 'HIGH_TO_LOW') {
+    books.sort((a, b) => price(b) - price(a))
+  } else if (sortBy === 'RATING') {
+    books.sort((a, b) => b.rating - a.rating)
+  }
+
+  renderBooks(books)
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderBooks()
+  document.querySelector('#filter')?.addEventListener('change', filterBooks)
+})
+
+function priceHTML(originalPrice, salePrice) {
+  const formattedOriginalPrice = Number(originalPrice).toFixed(2)
+
+  if (salePrice == null) {
+    return `$${formattedOriginalPrice}`
+  }
+
+  return `<span class="book__price--normal">$${formattedOriginalPrice}</span> $${Number(salePrice).toFixed(2)}`
+}
+
+function ratingsHTML(rating) {
+  const safeRating = Math.max(0, Math.min(5, Number(rating) || 0))
+  let ratingHTML = ''
+
+  for (let i = 0; i < Math.floor(safeRating); i++) {
+    ratingHTML += '<i class="fas fa-star" aria-hidden="true"></i>'
+  }
+
+  if (safeRating % 1 >= 0.5) {
+    ratingHTML += '<i class="fas fa-star-half-alt" aria-hidden="true"></i>'
+  }
+
+  return ratingHTML
+}
+
 
 // FAKE DATA
+let booksCache
+
 function getBooks() {
-  return [
+  if (booksCache) {
+    return Promise.resolve([...booksCache])
+  }
+
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      booksCache = [
         {
           id: 1,
           title: "Crack the Coding Interview",
@@ -92,4 +188,7 @@ function getBooks() {
           rating: 4.5,
         },
       ]
+      resolve([...booksCache])
+    }, 1000)
+  })
 }
