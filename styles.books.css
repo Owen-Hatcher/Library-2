@@ -462,6 +462,20 @@ select {
   max-width: 200px;
 }
 
+#filter {
+  background-color: rgba(115, 66, 214, 0.1);
+  border-color: rgba(115, 66, 214, 0.35);
+  border-radius: 6px;
+  color: #7342d6;
+  font-weight: 700;
+  border-width: 2px;
+}
+
+.filter__item {
+  color: #7342d6;
+  font-weight: 700;
+}
+
 .books__loading {
   width: 100%;
   display: flex;
